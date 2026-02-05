@@ -150,6 +150,15 @@ fn format_instruction(instr: &Instruction<()>) -> String {
                 "QueryResponse {{ query_id: {query_id}, response: {response:?}, max_weight: {max_weight:?}, querier: {querier_str} }}"
             )
         }
+        Instruction::SetAppendix(xcm) => {
+            let inner_instrs: Vec<String> = xcm.0.iter().map(format_instruction).collect();
+            format!("SetAppendix(Xcm([{}]))", inner_instrs.join(", "))
+        }
+        Instruction::SetErrorHandler(xcm) => {
+            let inner_instrs: Vec<String> = xcm.0.iter().map(format_instruction).collect();
+            format!("SetErrorHandler(Xcm([{}]))", inner_instrs.join(", "))
+        }
+        Instruction::RefundSurplus => "RefundSurplus".to_string(),
         // Default fallback for other instructions
         other => format!("{other:?}"),
     }
